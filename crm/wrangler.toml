@@ -29,8 +29,8 @@ crons = ["*/15 * * * *"]
 
 [vars]
 SOURCES_URL = "https://FILL_ME"    # the sources registry; its key is the secret SOURCES_KEY
-PUBLIC_URL = "https://FILL_ME"
-BOT_USERNAME = "FILL_ME"
+PUBLIC_URL = "https://hunt-crm.nzm76zcwwd.workers.dev"
+BOT_USERNAME = "hunt_dasha_bot"
 
 # Secrets (wrangler secret put):
 #   TG_BOT_TOKEN      Telegram bot token from @BotFather
