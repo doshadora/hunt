@@ -7,13 +7,13 @@ compatibility_date = "2026-10-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "hunt"
-database_id = "FILL_ME"
+database_id = "aa4a7a5d-b676-4260-a979-175e2aaaf1da"
 migrations_dir = "migrations"
 
 # Photos: Workers KV (free tier, no card). If the search has a Telegram group, the album is also posted there.
 [[kv_namespaces]]
 binding = "PHOTOS_KV"
-id = "FILL_ME"
+id = "c5e23b19b06a4f7ca58b277f8ef911f0"
 
 # (Telegram file_id is used when photos come from the group.)
 # Optional R2 for people who want their own copies:
