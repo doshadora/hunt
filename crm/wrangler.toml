@@ -45,3 +45,6 @@ directory = "./public"
 binding = "ASSETS"
 html_handling = "none"
 not_found_handling = "none"
+
+[secrets]
+required = ["SETUP_KEY", "TG_BOT_TOKEN", "TG_WEBHOOK_SECRET", "LINK_SECRET"]
