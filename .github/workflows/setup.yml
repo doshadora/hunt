@@ -1,0 +1,45 @@
+name: Set up Hunt
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/setup.yml
+
+permissions: {}
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Register Telegram webhook
+        shell: bash
+        env:
+          SETUP_KEY: ${{ secrets.HUNT_SETUP_KEY }}
+        run: |
+          if [[ -z "$SETUP_KEY" ]]; then
+            echo '::error::Add the HUNT_SETUP_KEY repository Actions secret and run this workflow again.'
+            exit 1
+          fi
+
+          response_file=$(mktemp)
+          trap 'rm -f "$response_file"' EXIT
+          status=$(jq -nc --arg key "$SETUP_KEY" '{key: $key}' |
+            curl --silent --show-error --connect-timeout 10 --max-time 30 \
+              --header 'Content-Type: application/json' \
+              --data-binary @- --output "$response_file" --write-out '%{http_code}' \
+              'https://hunt-crm.nzm76zcwwd.workers.dev/setup')
+
+          if [[ "$status" != 200 ]] ||
+             ! jq -e '.ok == true and (.admin_invite | type == "string")' "$response_file" >/dev/null 2>&1; then
+            code=$(jq -r '.error // empty' "$response_file" 2>/dev/null || true)
+            if [[ ! "$code" =~ ^[a-z_]{1,50}$ ]]; then
+              code=unexpected_response
+            fi
+            printf '::error::Hunt setup returned HTTP %s (%s).\n' "$status" "$code"
+            exit 1
+          fi
+
+          echo 'Hunt setup succeeded. Retrieve the one-time admin invitation from Cloudflare D1.'
